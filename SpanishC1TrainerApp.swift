@@ -55,7 +55,7 @@ struct ExerciseSessionView: View {
     @State private var currentQuestion = 0
     @State private var correctAnswers = 0
 
-    let questions: [Question] = SampleData.questions.shuffled()
+    @State private var questions: [Question] = SampleData.questions.shuffled()
 
     var body: some View {
         VStack(spacing: 20) {
