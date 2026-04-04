@@ -1,308 +1,248 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <title>Countdown zum letzten Arbeitstag</title>
-  <!-- Einbinden von FontAwesome für Icons und Google Fonts (Roboto) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quizduell-Konzept: Nützloses Wissen Battle</title>
   <style>
     :root {
-      --primary-color: #007BFF;
-      --background-color: #ffffff; /* Hintergrund der Seite: Weiß */
-      --text-color: #333333;
-      --free-bg-color: #e6f7ff;
-      --working-bg-color: #f0faff;
-      --header-overlay: rgba(0, 0, 0, 0.4);
-      --border-color: #dddddd;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #6d28d9;
+      --accent-soft: #ede9fe;
+      --line: #e2e8f0;
+      --ok: #059669;
+      --warn: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Roboto', sans-serif;
-      background-color: var(--background-color);
-      color: var(--text-color);
-      line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #f3e8ff 0%, var(--bg) 42%);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 2.5rem 1rem 4rem;
     }
-    /* Hero Header (vollflächiges Header-Foto mit Overlay) */
-    header.hero {
-      position: relative;
-      width: 100%;
-      height: 300px;
-      background: url('https://placeimg.com/1600/900/nature?random=1') center center/cover no-repeat;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-image 1s ease-in-out;
-    }
-    header.hero .hero-overlay {
-      background-color: var(--header-overlay);
-      padding: 20px 30px;
-      border-radius: 8px;
-      text-align: center;
-    }
-    header.hero .hero-overlay h1 {
-      color: #fff;
-      font-size: 2.5em;
-      margin-bottom: 10px;
-    }
-    header.hero .hero-overlay p {
-      color: #fff;
-      font-size: 1.2em;
-    }
-    /* Container für den Hauptinhalt */
-    .container {
-      padding: 20px;
-      max-width: 1200px;
+
+    .page {
+      max-width: 960px;
       margin: 0 auto;
+      display: grid;
+      gap: 1rem;
     }
-    /* Flip Clock Timer (Klapp-Zahlen) */
-    .flip-clock {
-      margin: 40px auto;
-      text-align: center;
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
     }
-    .flip-card {
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .tag-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag-list li {
+      background: var(--accent-soft);
+      color: #4c1d95;
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 0.75rem 0 0.35rem;
+    }
+
+    ul, ol {
+      padding-left: 1.2rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .pill {
       display: inline-block;
-      perspective: 1000px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.55rem;
+      font-weight: 700;
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
     }
-    .flip-card span {
-      display: inline-block;
-      padding: 20px 30px;
-      background: var(--working-bg-color);
-      border: 2px solid var(--primary-color);
-      border-radius: 8px;
-      font-size: 3em;
-      font-weight: 500;
-      color: var(--primary-color);
-      transition: transform 0.7s;
-      transform-style: preserve-3d;
+
+    .ok {
+      color: var(--ok);
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
     }
-    .flip-clock p {
-      margin-top: 10px;
-      font-size: 1.1em;
+
+    .warn {
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
     }
-    /* Kalenderübersicht */
-    table {
-      width: 100%;
-      max-width: 800px;
-      border-collapse: collapse;
-      margin: 40px auto;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.95rem;
     }
-    th, td {
-      border: 1px solid var(--border-color);
-      padding: 15px;
-      text-align: center;
-      min-height: 80px;
-    }
-    th {
-      background-color: #f8f9fa;
-      font-weight: 500;
-      color: var(--primary-color);
-    }
-    .free-day {
-      background-color: var(--free-bg-color);
-    }
-    .working-day {
-      background-color: var(--working-bg-color);
-    }
-    .date-number {
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-    .remaining {
-      font-size: 0.9em;
-      color: var(--text-color);
-    }
-    /* Responsive Anpassungen */
-    @media (max-width: 600px) {
-      header.hero { height: 200px; }
-      header.hero .hero-overlay h1 { font-size: 2em; }
-      .flip-card span { font-size: 2em; padding: 15px 20px; }
-      th, td { padding: 10px; min-height: 60px; }
+
+    .cta {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(90deg, #faf5ff 0%, #fff 100%);
     }
   </style>
 </head>
 <body>
-  <!-- Hero Header mit dynamischem Header-Foto (nur Urlaubsfotos via PlaceIMG) -->
-  <header class="hero">
-    <div class="hero-overlay">
-      <h1>Countdown zum letzten Arbeitstag</h1>
-      <p>Am 4. Juni ist Schicht-Tag!</p>
+  <main class="page">
+    <section class="card hero">
+      <h1>Spielkonzept: „Nützloses Wissen Battle“</h1>
+      <p>
+        Ein humorvolles, rasantes 1-gegen-1-Quiz für zwei iPhone-Spieler, die in Echtzeit gegeneinander antreten.
+        Die Fragen sind kurios, faktenbasiert und überraschend – mit dem klaren Ziel: lachen, staunen und
+        „unnützes Wissen“ mitnehmen.
+      </p>
+      <ul class="tag-list">
+        <li>2 Spieler</li>
+        <li>Mind. 20 Runden</li>
+        <li>Echtzeit-Buzzer</li>
+        <li>Multimedia-Fragen</li>
+        <li>Kein App-Download nötig</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>1) Kernidee</h2>
+      <p>
+        Jeder Spieler sieht gleichzeitig dieselbe Frage (Text, Bild, Audio oder kurzes Video). Wer zuerst buzzert,
+        darf zuerst antworten. Ist die Antwort falsch, geht der Zug direkt an den Gegner. Punkt bekommt nur, wer korrekt
+        antwortet. Sieger ist, wer nach mindestens 20 Runden die meisten Punkte hat.
+      </p>
+      <h3>USP</h3>
+      <ul>
+        <li>Schneller als klassisches Quiz: Reaktion + Wissen + Bauchgefühl.</li>
+        <li>Humorvoll statt trocken: skurrile Fakten mit hohem „Wow, echt?!“-Effekt.</li>
+        <li>Ultra-einfacher Start über Link/QR und Safari auf dem iPhone.</li>
+      </ul>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>2) Spielablauf (Match-Flow)</h2>
+        <ol>
+          <li><strong>Lobby:</strong> Spieler A erstellt Spiel, Spieler B joint via Link oder QR.</li>
+          <li><strong>Best-of-20+:</strong> Standard sind 20 Runden, optional 25 oder 30.</li>
+          <li><strong>Frage erscheint:</strong> Beide sehen denselben Prompt gleichzeitig.</li>
+          <li><strong>Buzzer-Phase:</strong> Erste Reaktion sperrt den Gegner für 3 Sekunden.</li>
+          <li><strong>Antwort:</strong> Korrekt = Punkt. Falsch = Gegner bekommt Chance.</li>
+          <li><strong>Mini-Reveal:</strong> Kurzer Fun-Fact nach jeder Runde.</li>
+          <li><strong>Finale:</strong> Ergebnis, Highlights, "krassester Fakt" und Revanche-Button.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>3) Fragetypen (multimedial)</h2>
+        <ul>
+          <li><span class="pill ok">Bild</span> „Was ist hier ungewöhnlich?“ (z. B. Makroaufnahme).</li>
+          <li><span class="pill ok">Audio</span> Geräusch/kurzer Sound erraten.</li>
+          <li><span class="pill ok">Video</span> 5–8 Sekunden Clip, danach Multiple Choice.</li>
+          <li><span class="pill ok">Text</span> Kuriose Faktenfrage mit 4 Optionen.</li>
+          <li><span class="pill ok">Schätzfrage</span> Gewinner ist näher am echten Wert.</li>
+        </ul>
+        <h3>Fragenstil</h3>
+        <p>
+          Keine Standard-Allgemeinbildung, sondern kuratiertes "Pub-Quiz trifft Internet-Rabbit-Hole":
+          Tiere, Technik-Fails, absurde Rekorde, Sprachkuriositäten, Weltall, Essen, Popkultur-Fakten.
+        </p>
+      </section>
     </div>
-  </header>
-  
-  <div class="container">
-    <!-- Flip Clock Countdown -->
-    <div class="flip-clock">
-      <div class="flip-card" id="flip-card">
-        <span id="flip-number">0</span>
-      </div>
-      <p>Bernd, nur noch <span id="workdays-text"></span> Arbeitstage!</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>4) Fairness & Spannung</h2>
+        <ul>
+          <li>Serverseitiger Zeitstempel entscheidet, wer zuerst gebuzzert hat.</li>
+          <li>Runden mit Punktestand-Angleichung (z. B. Doppelpunkt in Runde 15).</li>
+          <li>„Sudden Fact“ in Runde 20 bei Gleichstand.</li>
+          <li>Sehr kurze Antwortzeit (z. B. 8 Sekunden), damit es dynamisch bleibt.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5) UX & Design-Richtung</h2>
+        <ul>
+          <li>Modern-minimalistisch: viel Weißraum, klare Typografie, eine Primärfarbe.</li>
+          <li>Große Touch-Flächen für Buzzer und Antworten.</li>
+          <li>Micro-Animationen (Vibration, Countdown-Ring, Punkte-Pop).</li>
+          <li>Dark-Mode-fähig, aber standardmäßig hell und leicht.</li>
+        </ul>
+      </section>
     </div>
-    
-    <!-- Kalenderübersicht -->
-    <h2 style="text-align: center; margin-bottom: 20px;">
-      <i class="fas fa-calendar-alt"></i> Kalenderübersicht
-    </h2>
-    <div id="calendar-container"></div>
-  </div>
-  
-  <script>
-    // Normalisiert ein Datum auf Mitternacht (00:00:00)
-    function normalizeDate(date) {
-      let d = new Date(date);
-      d.setHours(0, 0, 0, 0);
-      return d;
-    }
-    
-    // Prüft, ob ein Datum ein Arbeitstag ist (Samstag, Sonntag und Feiertage gelten als frei)
-    function isWorkingDay(date) {
-      const day = date.getDay();
-      if (day === 0 || day === 6) return false;
-      const holidays = [
-        "2025-04-18", // Karfreitag
-        "2025-04-21", // Ostermontag
-        "2025-05-01", // Tag der Arbeit
-        "2025-05-29"  // Christi Himmelfahrt
-      ];
-      const yyyy = date.getFullYear();
-      const mm = String(date.getMonth() + 1).padStart(2, '0');
-      const dd = String(date.getDate()).padStart(2, '0');
-      const dateString = `${yyyy}-${mm}-${dd}`;
-      return !holidays.includes(dateString);
-    }
-    
-    // Zählt die Arbeitstage von startDate bis endDate (inklusive endDate)
-    function countWorkingDays(startDate, endDate) {
-      let count = 0;
-      let current = normalizeDate(startDate);
-      const end = normalizeDate(endDate);
-      while (current <= end) {
-        if (isWorkingDay(current)) count++;
-        current.setDate(current.getDate() + 1);
-      }
-      return count;
-    }
-    
-    // Zählt die verbleibenden Arbeitstage ab dem aktuellen Datum.
-    // Ist der aktuelle Tag ein Arbeitstag, wird er mitgezählt, sodass am 4. Juni „1“ erscheint.
-    function countRemainingWorkdays(currentDate, endDate) {
-      let start = normalizeDate(currentDate);
-      if (!isWorkingDay(start)) start.setDate(start.getDate() + 1);
-      return countWorkingDays(start, endDate);
-    }
-    
-    // Aktualisiert den Flip Clock Countdown mit einer Flip-Animation
-    function updateFlipClock(number) {
-      const flipCard = document.getElementById("flip-card");
-      const flipNumber = document.getElementById("flip-number");
-      flipCard.style.transform = "rotateX(-90deg)";
-      setTimeout(() => {
-        flipNumber.innerText = number;
-        flipCard.style.transform = "rotateX(0deg)";
-      }, 350);
-    }
-    
-    // Aktualisiert den Countdown
-    function updateCountdown() {
-      const today = normalizeDate(new Date());
-      const targetDate = normalizeDate(new Date("2025-06-04"));
-      if (today > targetDate) {
-        document.getElementById("flip-number").innerText = "0";
-        document.getElementById("workdays-text").innerText = "0 (Bereits in Rente)";
-      } else {
-        const remainingWorkdays = countRemainingWorkdays(today, targetDate);
-        updateFlipClock(remainingWorkdays);
-        document.getElementById("workdays-text").innerText = remainingWorkdays;
-      }
-    }
-    
-    // Generiert eine Kalenderübersicht vom 1. des aktuellen Monats bis zum 4. Juni.
-    // Vergangene Tage (vor heute) werden mit einem großen roten X markiert.
-    function generateCalendar() {
-      const calendarContainer = document.getElementById("calendar-container");
-      const table = document.createElement("table");
-      
-      // Kopfzeile mit den Wochentagen (inkl. Icons)
-      const headerRow = document.createElement("tr");
-      const daysOfWeek = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
-      for (let day of daysOfWeek) {
-        const th = document.createElement("th");
-        th.innerHTML = `<i class="fas fa-calendar-alt"></i> ${day}`;
-        headerRow.appendChild(th);
-      }
-      table.appendChild(headerRow);
-      
-      const today = normalizeDate(new Date());
-      // Starte ab dem 1. des aktuellen Monats
-      const startDate = new Date(today.getFullYear(), today.getMonth(), 1);
-      const targetDate = normalizeDate(new Date("2025-06-04"));
-      let current = new Date(startDate);
-      
-      // Leere Zellen für die erste Woche, wenn der 1. nicht Montag ist
-      let startDay = current.getDay();
-      startDay = (startDay === 0) ? 7 : startDay;
-      let row = document.createElement("tr");
-      for (let i = 1; i < startDay; i++) {
-        const emptyCell = document.createElement("td");
-        row.appendChild(emptyCell);
-      }
-      
-      // Iteriere von startDate bis targetDate
-      while (current <= targetDate) {
-        const cell = document.createElement("td");
-        const dayNum = current.getDate();
-        const monthNum = current.getMonth() + 1;
-        const dateDiv = document.createElement("div");
-        dateDiv.className = "date-number";
-        dateDiv.innerText = `${dayNum}.${monthNum}.`;
-        cell.appendChild(dateDiv);
-        
-        // Liegt das Datum in der Vergangenheit (kleiner als heute), dann markiere mit einem großen roten X
-        if (current < today) {
-          cell.innerHTML += '<div class="remaining" style="font-size:2em; color:red;">&#10006;</div>';
-        } else {
-          if (isWorkingDay(current)) {
-            cell.classList.add("working-day");
-            const remaining = countRemainingWorkdays(current, targetDate);
-            const remainingDiv = document.createElement("div");
-            remainingDiv.className = "remaining";
-            remainingDiv.innerText = `Noch ${remaining} Arbeitstage`;
-            cell.appendChild(remainingDiv);
-          } else {
-            cell.classList.add("free-day");
-            const freeDiv = document.createElement("div");
-            freeDiv.className = "remaining";
-            freeDiv.innerText = `Frei`;
-            cell.appendChild(freeDiv);
-          }
-        }
-        
-        row.appendChild(cell);
-        if (row.children.length === 7) {
-          table.appendChild(row);
-          row = document.createElement("tr");
-        }
-        current.setDate(current.getDate() + 1);
-      }
-      while (row.children.length < 7) {
-        const emptyCell = document.createElement("td");
-        row.appendChild(emptyCell);
-      }
-      table.appendChild(row);
-      calendarContainer.appendChild(table);
-    }
-    
-    // Dynamisches Header-Foto: Aktualisiere das Headerbild alle 5 Sekunden mithilfe von PlaceIMG
-    function updateHeaderImage() {
-      const header = document.querySelector("header.hero");
-      header.style.backgroundImage = "url('https://placeimg.com/1600/900/nature?random=" + Math.random() + "')";
-    }
-    setInterval(updateHeaderImage, 5000);
-    updateHeaderImage();
-    
-    updateCountdown();
-    generateCalendar();
-  </script>
+
+    <section class="card">
+      <h2>6) Technisches Konzept für einfache Verbindung</h2>
+      <p><strong>Empfehlung:</strong> Browserbasiertes Webspiel (PWA optional) statt native App zum Start.</p>
+      <ul>
+        <li><strong>Start ohne Installation:</strong> Link öffnen und „Zum Home-Bildschirm“ optional.</li>
+        <li><strong>Session-Aufbau:</strong> 6-stelliger Code + QR-Code + Deep Link.</li>
+        <li><strong>Echtzeit:</strong> WebSocket-Infrastruktur für Fragen, Buzzer, Timer, Punkte.</li>
+        <li><strong>Content-Engine:</strong> Fragenpool mit Kategorien, Schwierigkeit, Medien-URL, Fakt-Erklärung, Quellen.</li>
+      </ul>
+      <p class="footer-note">
+        Damit sind iPhone-zu-iPhone-Duelle sofort möglich – ohne App-Store-Prozess, ohne Account-Zwang.
+      </p>
+    </section>
+
+    <section class="card cta">
+      <h2>Vorschlag für den nächsten Schritt</h2>
+      <p>
+        Wenn du dieses Konzept freigibst, erstelle ich als Nächstes einen konkreten Umsetzungsplan
+        (MVP-Scope, Tech-Stack, Rundenlogik, Datenmodell, Wireframes und Prioritäten in Phasen).
+      </p>
+    </section>
+  </main>
 </body>
 </html>
